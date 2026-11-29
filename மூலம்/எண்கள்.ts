@@ -155,13 +155,13 @@ export const எண்களை_உருவாக்கு = ({
 }) => {
   return {
     install: (செயலி: App) => {
-      const விண்மீன் = செயலி.config.globalProperties.$constl;
+      // const விண்மீன் = செயலி.config.globalProperties.$constl;
       const nuchabäl = செயலி.config.globalProperties.$nuchabäl;
       if (!nuchabäl) {
         const மொழிகள் = மொழிகளை_உருவாக்கு({ மொழி, மாற்றுமொழிகள், நினைவிகள் });
         செயலி.use(மொழிகள்);
       }
-      const எண்ணிக்கை_ = new எண்ணிக்கை({ விண்மீன் });
+      const எண்ணிக்கை_ = new எண்ணிக்கை();
       செயலி.provide("எண்ணிக்கை", எண்ணிக்கை_);
       செயலி.config.globalProperties.$எண்ணிக்கை = எண்ணிக்கை_;
     },
