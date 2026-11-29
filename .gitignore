@@ -2,3 +2,5 @@ node_modules
 .DS_Store
 விநியோகம்
 coverage
+.npmrc
+tsconfig.build.tsbuildinfo

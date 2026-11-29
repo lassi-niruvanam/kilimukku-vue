@@ -5,15 +5,15 @@ import {
   மரம்_மொழிபெயர்ப்பு_அகராதி_வகை,
 } from "@lassi-js/kilimukku";
 
-import { கிளிமூக்கை_உருவாக்கு } from "./கிளிமூக்கு.js";
+import { கிளிமூக்கை_உருவாக்கு } from "./கிளிமூக்கு.ts";
 
-export { version as பதிப்பு } from "@/பதிப்பு.js";
+export { version as பதிப்பு } from "./பதிப்பு.ts";
 
-export * from "@/எண்கள்.js";
-export * from "@/கருவிகள்.js";
-export * from "@/மொழிகள்.js";
-export * from "@/விருப்பங்கள்.js";
-export * from "@/கிளிமூக்கு.js";
+export * from "./எண்கள்.ts";
+export * from "./கருவிகள்.ts";
+export * from "./மொழிகள்.ts";
+export * from "./விருப்பங்கள்.ts";
+export * from "./கிளிமூக்கு.ts";
 
 export default ({
   மொழி,

@@ -1,23 +1,21 @@
 {
   "compilerOptions": {
     "allowJs": false,
-    "baseUrl": ".",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "declaration": true,
     "esModuleInterop": true,
     "incremental": true,
     "importHelpers": true,
     "jsx": "react",
     "lib": ["dom", "esnext"],
-    "module": "esnext",
-    "moduleResolution": "node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "resolveJsonModule": true,
-    "paths": {
-      "@/*": ["மூலம்/*"]
-    },
     "outDir": "./விநியோகம்",
     "sourceMap": true,
     "strict": true,
@@ -28,11 +26,6 @@
 
     "skipLibCheck": true,
     "experimentalDecorators": true,
-
-    "plugins": [
-      { "transform": "typescript-transform-paths" },
-      { "transform": "typescript-transform-paths", "afterDeclarations": true }
-    ]
   },
-  "include": ["மூலம்", "@types", "சோதனை"]
+  "include": ["மூலம்", "சோதனை"]
 }

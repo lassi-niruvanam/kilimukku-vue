@@ -1,17 +1,17 @@
 import { mount } from "@vue/test-utils";
 import { afterAll, beforeAll, describe, test } from "vitest";
 
-import கிளிமூக்கை_உருவாக்கு, { கிடைக்கும்_மொழிகளைப்_பயன்படுத்து, சாபிகளைப்_பயன்படுத்து, பரிந்துரைகளைப்_பயன்படுத்து, மொழி_முன்னேற்றத்தைப்_பயன்படுத்து, மொழிகளைப்_பயன்படுத்து, மொழிபெயர்ப்புகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து } from "@/குறியீட்டு";
-import விண்மீன்_உட்சேருகி from "./கருவிகள்/விண்மீன்-உட்சேருகி";
+import கிளிமூக்கை_உருவாக்கு, { கிடைக்கும்_மொழிகளைப்_பயன்படுத்து, சாபிகளைப்_பயன்படுத்து, பரிந்துரைகளைப்_பயன்படுத்து, மொழி_முன்னேற்றத்தைப்_பயன்படுத்து, மொழிகளைப்_பயன்படுத்து, மொழிபெயர்ப்புகளைப்_பயன்படுத்து, மொழியாக்கத்தைப்_பயன்படுத்து } from "../மூலம்/குறியீட்டு.ts";
+import விண்மீன்_உட்சேருகி from "./கருவிகள்/விண்மீன்-உட்சேருகி.ts";
 import { கிளிமூக்கு } from "@lassi-js/kilimukku";
-import { constellation } from "@constl/utils-tests";
-import { créerConstellation } from "@constl/ipa";
-import type { Constellation, types } from "@constl/ipa";
-import { இதற்காக_காற்றிரு } from "./கருவிகள்/கருவிகள்";
+import { créerConstellationsTest } from "@constl/utils-tests";
+import { créerConstellation, type Constellation } from "@constl/ipa";
+import { இதற்காக_காற்றிரு } from "./கருவிகள்/கருவிகள்.ts";
 
 
 import மூல்_மொழிபெயர்ப்புகள் from "./வளங்கள்/மொழிபெயர்ப்புகள்.json" with { type: "json" };
 import { computed, defineComponent, inject } from "vue";
+import { Oublier } from "@constl/interface";
 
 const சோதனை_கூற்றை_பெறு = <T extends Record<string, any>>(அமைப்பு: ()=>T) => {
   window.localStorage.clear();
@@ -42,17 +42,17 @@ const கிளிமூக்குடன் = <T>({கூறு, விண்�
 }
 
 describe("கிளிமூக்கு", function () {
-  let விண்மீனை_மறந்துவிடு: types.schémaFonctionOublier;
+  let விண்மீனை_மறந்துவிடு: Oublier;
   let அடையாளம்: string;
   let விண்மீன்: Constellation
   
   beforeAll(async () => {
-    const { clients, fOublier } = await constellation.créerConstellationsTest({
+    const { constls, fermer } = await créerConstellationsTest({
       n: 1,
       créerConstellation,
     });
-    விண்மீனை_மறந்துவிடு = fOublier;
-    விண்மீன் = clients[0];
+    விண்மீனை_மறந்துவிடு = fermer;
+    விண்மீன் = constls[0];
     அடையாளம் = await கிளிமூக்கு.உருவாக்கு({ விண்மீன் });
   });
 
@@ -181,7 +181,7 @@ describe("கிளிமூக்கு", function () {
     expect(உறை.vm.பரிந்துரைகள்).toStrictEqual([
       {
         அடையாளம்: உறை.vm.பரிந்துரைகள்[0].அடையாளம்,
-        பங்கேற்பாளர்: உறை.vm.பரிந்துரைகள்[0].பங்கேற்பாளர்,
+        பங்கேற்பாளர்கள்: உறை.vm.பரிந்துரைகள்[0].பங்கேற்பாளர்கள்,
         பரிந்துரை: {
           இலக்கு_மொழி: "ខ្ចែរ",
           சாபி: "விண்மீன்.பெயர்",

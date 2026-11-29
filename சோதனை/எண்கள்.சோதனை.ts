@@ -1,6 +1,6 @@
 import { beforeEach, describe, test } from "vitest";
 import { mount } from "@vue/test-utils";
-import { எண்களை_உருவாக்கு, எண்களைப்_பயன்படுத்து, மொழிகளைப்_பயன்படுத்து } from "@/குறியீட்டு.js";
+import { எண்களை_உருவாக்கு, எண்களைப்_பயன்படுத்து, மொழிகளைப்_பயன்படுத்து } from "../மூலம்/குறியீட்டு.ts";
 
 import { defineComponent, inject } from "vue";
 
@@ -38,7 +38,7 @@ describe("எண்கள்", function () {
       global: {
         plugins: [
           எண்களை_உருவாக்கு({
-            மொழி: "fr",
+            மொழி: "fra",
           }),
         ],
       },
@@ -47,7 +47,7 @@ describe("எண்கள்", function () {
   test("எண்ணிக்கை கிடைக்கும்", async ({ expect }) => {
    expect(உறை.vm.எண்ணிக்கை).not.toBeUndefined();
   });
-  test("தேர்ந்தெடுத்தப்பட்ட எண்ணுரு", async ({ expect }) => {
+  test("தேர்ந்தெடுத்தப்பட்ட எண்ணுரு இல்லாமல்", async ({ expect }) => {
     expect(உறை.vm.தேர்ந்தெடுத்தப்பட்ட_எண்ணுரு).toBeUndefined();
     expect(உறை.vm.எண்ணுரு).toBe("latin");
   });

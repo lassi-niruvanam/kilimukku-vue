@@ -10,7 +10,6 @@ import {
   watchEffect,
 } from "vue";
 import type { Ref, App, ComputedRef, MaybeRef } from "vue";
-import { types } from "@constl/ipa";
 import { v4 as uuidv4 } from "uuid";
 
 import { Semaphore } from "@chriscdn/promise-semaphore";
@@ -31,6 +30,7 @@ import type {
 import { nuchabäl_கண்டுப்பிடி, மொழிகளைப்_பயன்படுத்து } from "./மொழிகள்.js";
 import { எண்களை_உருவாக்கு, எண்களைப்_பயன்படுத்து } from "./எண்கள்.js";
 import { குறிப்பின்_மதிப்பை_பெறு } from "./கருவிகள்.js";
+import { Oublier } from "@constl/interface";
 
 const கிளியை_கண்டுப்பிடி = () => {
   const கிளி = inject<கிளிமூக்கு>("கிளிமூக்கு");
@@ -46,7 +46,7 @@ class சேமிக்கப்பட்ட_செய்திகள் {
         [அடையாளம்: string]: {
           செய்திகள்: Ref<மரம்_மொழிபெயர்ப்பு_அகராதி_வகை>;
           கோரிக்கைகள்: Set<string>;
-          மறந்துவிடு?: types.schémaFonctionOublier;
+          மறந்துவிடு?: Oublier;
           விருப்பங்கள்: { பரிந்துரைகள்: "எனது" | "எல்லாம்" | "வேண்டாம்" };
         };
       };
@@ -367,7 +367,7 @@ export const கிடைக்கும்_மொழிகளைப்_பய�
 
   const கிளிமூக்கு_மொழி_குறியீடுகள் = ref<string[]>([]);
   let கிளிமூக்கு_மொழி_குறியீடுகளை_மறந்துவிடு:
-    | types.schémaFonctionOublier
+    | Oublier
     | undefined;
   onMounted(async () => {
     கிளிமூக்கு_மொழி_குறியீடுகளை_மறந்துவிடு = await நம்ம_கிளி.மொழிகளை_கேள்ளு({
@@ -388,7 +388,7 @@ export const கிடைக்கும்_மொழிகளைப்_பய�
   let nuchabäl_மொழி_குறியீடுகளை_மறந்துவிடு: () => void | undefined;
   onMounted(async () => {
     nuchabäl_மொழி_குறியீடுகளை_மறந்துவிடு = nuchabäl.tatzeqelbejKonojelChabäl({
-      sm: (codes: string[]) => (nuchabäl_மொழி_குறியீடுகள்.value = codes),
+      sm: (codes: string[]) => {(nuchabäl_மொழி_குறியீடுகள்.value = codes)},
     });
   });
   onUnmounted(async () => {
@@ -457,7 +457,7 @@ export const மொழி_முன்னேற்றத்தைப்_பய�
       செ_மறந்துவிடு = await நம்ம_கிளி.முன்னேற்றத்தை_கேள்ளு({
         மொழி: மொழியின்_மதிப்பு,
         வகை,
-        செ: (இ) => (மொழி_முன்னேற்றம்.value = இ),
+        செ: (இ) => {(மொழி_முன்னேற்றம்.value = இ)},
       });
   });
   onUnmounted(async () => {
@@ -471,7 +471,7 @@ export const மொழி_முன்னேற்றத்தைப்_பய�
         செ_மறந்துவிடு = await நம்ம_கிளி.முன்னேற்றத்தை_கேள்ளு({
           மொழி: மொழி.value,
           வகை,
-          செ: (இ) => (மொழி_முன்னேற்றம்.value = இ),
+          செ: (இ) => {(மொழி_முன்னேற்றம்.value = இ)},
         });
       } else {
         மொழி_முன்னேற்றம்.value = undefined;
@@ -493,7 +493,7 @@ export const சாபிகளைப்_பயன்படுத்து = ({ 
   let செ_மறந்துவிடு: () => Promise<void> | undefined;
   onMounted(async () => {
     செ_மறந்துவிடு = await நம்ம_கிளி.சாபிகளை_கேள்ளு({
-      செ: (இ) => (மொழிபெயர்ப்புடன்_சாபிகள்.value = இ),
+      செ: (இ) => {(மொழிபெயர்ப்புடன்_சாபிகள்.value = இ)},
     });
   });
   onUnmounted(async () => {
@@ -526,7 +526,7 @@ export const மொழிபெயர்ப்புகளைப்_பயன்
   let செ_மறந்துவிடு: () => Promise<void> | undefined;
   onMounted(async () => {
     செ_மறந்துவிடு = await நம்ம_கிளி.அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகளை_கேள்ளு({
-      செ: (இ) => (அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகள்.value = இ),
+      செ: (இ) => {(அங்கீகரிக்கப்பட்ட_மொழிபெயர்ப்புகள்.value = இ)},
     });
   });
   onUnmounted(async () => {
@@ -551,9 +551,9 @@ export const பரிந்துரைகளைப்_பயன்படுத
   onMounted(async () => {
     செ_மறந்துவிடு = (
       await நம்ம_கிளி.மொழிபெயர்ப்பு_பரிந்துரைகளை_கேள்ளு({
-        செ: (இ) => (பரிந்துரைகள்.value = இ),
+        செ: (இ) => {(பரிந்துரைகள்.value = இ)},
       })
-    ).fOublier;
+    );
   });
   onUnmounted(async () => {
     if (செ_மறந்துவிடு) await செ_மறந்துவிடு();
