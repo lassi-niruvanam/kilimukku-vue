@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@chriscdn/promise-semaphore':
         specifier: ^4.0.1
-        version: 4.0.1
+        version: 4.0.2
       '@lassi-js/kel':
         specifier: ^0.0.1
         version: 0.0.1
@@ -168,6 +168,9 @@ packages:
 
   '@chriscdn/promise-semaphore@4.0.1':
     resolution: {integrity: sha512-QSVngs1DChAGX2/qtIREPvhSo1kltI/PWgEGBg+7Rw9S8iemVqW6okaStKsBDwOdVmRxp2UfsVWfePi5M8yARg==}
+
+  '@chriscdn/promise-semaphore@4.0.2':
+    resolution: {integrity: sha512-9TgfqS8kmaYhzEPc92e2zbtx7V7snZ+w8nvK4uO7u7JcLLeMOIUB8G9+5kE+LfD2lehmFXLAUv53vr4zJx1YRQ==}
 
   '@constl/bohr-db@2.3.1':
     resolution: {integrity: sha512-fY01DbdMtdmvq3c9+PWDAD6I0eH8/dmBRAzbC32ZzLofxlNHLtkEWhVhpe7OUCW8WSy4llK5kskSR8pE7ZPfOQ==}
@@ -3170,6 +3173,8 @@ snapshots:
       '@chainsafe/is-ip': 2.1.0
 
   '@chriscdn/promise-semaphore@4.0.1': {}
+
+  '@chriscdn/promise-semaphore@4.0.2': {}
 
   '@constl/bohr-db@2.3.1(supports-color@10.2.2)':
     dependencies:
