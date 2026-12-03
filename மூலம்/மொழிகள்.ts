@@ -8,6 +8,8 @@ import {
   விருப்பங்களை_உருவாக்கு,
   விருப்பங்களை_பயன்படுத்து,
 } from "./விருப்பங்கள்.js";
+import { Constellation } from "@constl/ipa";
+import { Kel } from "@lassi-js/kel"
 
 export const nuchabäl_கண்டுப்பிடி = () => {
   const nuchabäl = inject<Nuchabäl>("nuch'ab'äl");
@@ -81,10 +83,12 @@ export const மொழிகளைப்_பயன்படுத்து = () 
 };
 
 export const மொழிகளை_உருவாக்கு = ({
+  விண்மீன்,
   மொழி,
   மாற்றுமொழிகள் = [],
   நினைவிகள்,
 }: {
+  விண்மீன்?: Constellation;
   மொழி: string;
   மாற்றுமொழிகள்?: string[];
   நினைவிகள்?: {
@@ -94,10 +98,18 @@ export const மொழிகளை_உருவாக்கு = ({
 }) => {
   return {
     install: (செயலி: App) => {
-      // const விண்மீன் = செயலி.config.globalProperties.$constl;
       செயலி.use(விருப்பங்களை_உருவாக்கு({ மொழி, மாற்றுமொழிகள், நினைவிகள் }));
 
-      const nuchabäl = new Nuchabäl();
+      let nuchabäl: Nuchabäl
+      if (விண்மீன்) {
+        const kel = new Kel({ chumil: விண்மீன் })
+        nuchabäl = kel;
+
+        செயலி.provide("kel", kel);
+        செயலி.config.globalProperties.$kel = kel;
+      } else {
+        nuchabäl = new Nuchabäl();
+      }
       செயலி.provide("nuch'ab'äl", nuchabäl);
       செயலி.config.globalProperties.$nuchabäl = nuchabäl;
     },
